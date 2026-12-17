@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-bitwarden-cli)
+
+if command -v bw >/dev/null 2>&1; then
+    echo "Bitwarden CLI is already installed, skipping."
+else
+    BW_TMP_DIR="$(mktemp -d)"
+    if curl -fsSL "https://vault.bitwarden.com/download/?app=cli&platform=linux" -o "$BW_TMP_DIR/bw.zip" \
+        && unzip -q "$BW_TMP_DIR/bw.zip" -d "$BW_TMP_DIR"; then
+        install -Dm755 "$BW_TMP_DIR/bw" "$HOME/.local/bin/bw"
+    else
+        echo "WARNING: Bitwarden CLI install failed" >&2
+    fi
+    rm -rf "$BW_TMP_DIR"
+fi

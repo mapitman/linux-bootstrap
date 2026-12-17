@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-mise-tools)
+
+# Install global tool versions with mise
+if command -v mise >/dev/null 2>&1; then
+    mise use -g gitleaks@latest go@1.24 gradle@8.11 java@21 opentofu@latest python@3.12 uv@latest \
+        || echo "WARNING: mise tool install failed" >&2
+else
+    echo "mise is not installed, skipping tool install." >&2
+fi

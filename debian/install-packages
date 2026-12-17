@@ -19,6 +19,10 @@ sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --yes --dearmor -o /etc/apt/keyrings/charm.gpg
 echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list
 
+# Add Tailscale apt repository
+sudo curl -fsSL "https://pkgs.tailscale.com/stable/debian/$(. /etc/os-release && echo "$VERSION_CODENAME").noarmor.gpg" -o /usr/share/keyrings/tailscale-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/debian $(. /etc/os-release && echo "$VERSION_CODENAME") main" | sudo tee /etc/apt/sources.list.d/tailscale.list
+
 # Use the Readline debconf frontend so package prompts (e.g. service restarts
 # during upgrades) render as plain text instead of an unreadable whiptail dialog
 echo "debconf debconf/frontend select Readline" | sudo debconf-set-selections
@@ -31,10 +35,12 @@ sudo apt-get upgrade -y
 
 # Install essential packages
 sudo apt-get install -y \
+age \
 apt-transport-https \
 asciinema \
 bat \
 btop \
+cmatrix \
 curl \
 detox \
 docker.io \
@@ -49,6 +55,7 @@ gpg \
 gum \
 lazygit \
 libfuse2t64 \
+libimage-exiftool-perl \
 lm-sensors \
 lsb-release \
 ncat \
@@ -61,9 +68,16 @@ pwgen \
 ranger \
 rclone \
 renameutils \
+rsync \
 starship \
+strace \
+syncthing \
+tailscale \
 tmux \
+unzip \
+vivid \
 wget \
+wireguard \
 yadm \
 zoxide \
 zsh \

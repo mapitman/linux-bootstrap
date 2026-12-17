@@ -13,6 +13,21 @@ curl -sS https://debian.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc |
 
 echo "deb https://debian.griffo.io/apt $(lsb_release -sc 2>/dev/null) main" | sudo tee /etc/apt/sources.list.d/debian.griffo.io.list
 
+# Install Google Chrome repo
+curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor --yes -o /usr/share/keyrings/google-chrome.gpg
+sudo tee /etc/apt/sources.list.d/google-chrome.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://dl.google.com/linux/chrome-stable/deb/
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/google-chrome.gpg
+EOF
+
+# Install Anthropic repo for Claude Desktop
+sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
+
 # Enable 32-bit architecture (required for wine32)
 sudo dpkg --add-architecture i386
 
@@ -23,7 +38,10 @@ sudo apt-get update
 sudo apt-get install -y \
 audacity \
 blender \
+bridge-utils \
+claude-desktop \
 code \
+cpu-checker \
 darktable \
 evolution \
 evolution-ews \
@@ -35,16 +53,23 @@ gimp \
 gnome-browser-connector \
 gnome-software-plugin-flatpak \
 gnome-tweaks \
+google-chrome-stable \
 handbrake \
 kdiff3 \
 libavcodec-extra \
 libfontconfig1 \
+libvirt-clients \
+libvirt-daemon-system \
 mesa-utils \
+mplayer \
 obs-studio \
 pipx \
 qemu-system-x86 \
 qemu-utils \
+steam-devices \
+steam-installer \
 virt-manager \
+virt-viewer \
 wine \
 wine32:i386 \
 xclip
@@ -80,6 +105,29 @@ if ! flatpak list | grep -q com.github.tchx84.Flatseal; then
     sudo flatpak install -y flathub com.github.tchx84.Flatseal || echo "WARNING: Flatseal install failed"
 else
     echo "Flatseal is already installed, skipping."
+fi
+
+# Install Slack (Flatpak)
+if ! flatpak list | grep -q com.slack.Slack; then
+    sudo flatpak install -y flathub com.slack.Slack || echo "WARNING: Slack install failed"
+else
+    echo "Slack is already installed, skipping."
+fi
+
+# Install LocalSend (latest .deb from GitHub)
+if ! command -v localsend >/dev/null 2>&1; then
+    LOCALSEND_DEB_URL=$(curl -fsSL "https://api.github.com/repos/localsend/localsend/releases/latest" | grep '"browser_download_url"' | grep 'linux-x86-64\.deb' | head -1 | cut -d'"' -f4)
+    if [ -n "$LOCALSEND_DEB_URL" ]; then
+        LOCALSEND_TMP_DEB="$(mktemp --suffix=.deb)"
+        wget -q "$LOCALSEND_DEB_URL" -O "$LOCALSEND_TMP_DEB"
+        chmod 644 "$LOCALSEND_TMP_DEB"
+        sudo apt-get install -y "$LOCALSEND_TMP_DEB"
+        rm -f "$LOCALSEND_TMP_DEB"
+    else
+        echo "WARNING: localsend: unable to determine latest .deb URL from GitHub" >&2
+    fi
+else
+    echo "LocalSend is already installed, skipping."
 fi
 
 # Pango 1.56.x workaround: when FONTCONFIG_FILE is unset (or set to the default
