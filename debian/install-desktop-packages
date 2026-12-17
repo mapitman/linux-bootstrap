@@ -24,6 +24,27 @@ Architectures: amd64
 Signed-By: /usr/share/keyrings/google-chrome.gpg
 EOF
 
+# Install Mozilla repo for Firefox (replaces Debian's firefox-esr)
+sudo curl -fsSLo /usr/share/keyrings/packages.mozilla.org.asc https://packages.mozilla.org/apt/repo-signing-key.gpg
+if gpg --show-keys --with-colons /usr/share/keyrings/packages.mozilla.org.asc 2>/dev/null | grep -q '^fpr:::::::::35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3:'; then
+    sudo tee /etc/apt/sources.list.d/mozilla.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /usr/share/keyrings/packages.mozilla.org.asc
+EOF
+    # Prefer Mozilla's firefox packages over any distro package
+    sudo tee /etc/apt/preferences.d/mozilla >/dev/null <<'EOF'
+Package: firefox*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
+EOF
+else
+    echo "WARNING: Mozilla signing key fingerprint did not match, skipping Mozilla repo" >&2
+    sudo rm -f /usr/share/keyrings/packages.mozilla.org.asc
+fi
+
 # Install Anthropic repo for Claude Desktop
 sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
 echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
@@ -73,6 +94,16 @@ virt-viewer \
 wine \
 wine32:i386 \
 xclip
+
+# Install Firefox from the Mozilla repo, then remove Debian's Firefox ESR
+if apt-cache show firefox >/dev/null 2>&1; then
+    sudo apt-get install -y firefox
+    if dpkg -s firefox >/dev/null 2>&1 && dpkg -s firefox-esr >/dev/null 2>&1; then
+        sudo apt-get remove -y firefox-esr
+    fi
+else
+    echo "WARNING: firefox: not available from the Mozilla repo, keeping firefox-esr" >&2
+fi
 
 # Initialize Wine prefix (64-bit with 32-bit WoW64 support)
 # Without explicit initialization, the syswow64 directory is left empty and
