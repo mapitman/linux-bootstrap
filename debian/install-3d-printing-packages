@@ -8,6 +8,14 @@ else
     echo "PrusaSlicer is already installed, skipping."
 fi
 
+# Install PrusaSlicer beta (separate flathub-beta remote and branch)
+sudo flatpak remote-add --if-not-exists flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo
+if ! flatpak list --app --columns=application,branch | grep -q 'com.prusa3d.PrusaSlicer.*beta'; then
+    sudo flatpak install -y flathub-beta com.prusa3d.PrusaSlicer//beta || echo "WARNING: PrusaSlicer beta install failed"
+else
+    echo "PrusaSlicer beta is already installed, skipping."
+fi
+
 # Install FreeCAD
 if ! flatpak list | grep -q org.freecad.FreeCAD; then
     sudo flatpak install -y flathub org.freecad.FreeCAD || echo "WARNING: FreeCAD install failed"
