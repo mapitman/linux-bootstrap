@@ -78,4 +78,4 @@ When you open a pull request or push to the repository, GitHub Actions will auto
 - **Syntax checks** (`bash -n`) on all shell scripts.
 - **ShellCheck** with error-level severity (warnings are advisory, errors block the merge).
 
-See [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for detailed guidance on project patterns and conventions.
+See [`AGENTS.md`](AGENTS.md) for detailed guidance on project patterns and conventions.

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-herdr)
+
+if command -v herdr >/dev/null 2>&1; then
+    echo "herdr is already installed, skipping."
+else
+    curl -fsSL https://herdr.dev/install.sh | sh
+fi

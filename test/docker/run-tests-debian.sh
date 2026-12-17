@@ -54,6 +54,21 @@ PACKAGES=(
     just
     mise
     pandoc
+    age
+    cmatrix
+    libimage-exiftool-perl
+    rsync
+    strace
+    syncthing
+    tailscale
+    unzip
+    vivid
+    wireguard
+    clang
+    gcc
+    gdb
+    ninja-build
+    rustup
 )
 
 MISSING=()
