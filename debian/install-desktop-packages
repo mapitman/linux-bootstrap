@@ -8,10 +8,10 @@ rm -f microsoft.gpg
 
 sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main" > /etc/apt/sources.list.d/vscode.list'
 
-# Install Griffo repo for various packages
-curl -sS https://debian.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/debian.griffo.io.gpg
-
-echo "deb https://debian.griffo.io/apt $(lsb_release -sc 2>/dev/null) main" | sudo tee /etc/apt/sources.list.d/debian.griffo.io.list
+# Remove the Griffo repo that earlier versions of this script added. It is now paywalled.
+sudo rm -f /etc/apt/sources.list.d/debian.griffo.io.list \
+    /etc/apt/sources.list.d/extrepo_griffo.sources \
+    /etc/apt/trusted.gpg.d/debian.griffo.io.gpg
 
 # Install Google Chrome repo
 curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor --yes -o /usr/share/keyrings/google-chrome.gpg
@@ -56,44 +56,59 @@ sudo dpkg --add-architecture i386
 sudo apt-get update
 
 # Install graphical desktop packages
-sudo apt-get install -y \
-audacity \
-blender \
-bridge-utils \
-claude-desktop \
-code \
-cpu-checker \
-darktable \
-evolution \
-evolution-ews \
-flatpak \
-fonts-cascadia-code \
-fonts-firacode \
-ghostty \
-gimp \
-gnome-browser-connector \
-gnome-software-plugin-flatpak \
-gnome-tweaks \
-google-chrome-stable \
-handbrake \
-kdiff3 \
-libavcodec-extra \
-libfontconfig1 \
-libvirt-clients \
-libvirt-daemon-system \
-mesa-utils \
-mplayer \
-obs-studio \
-pipx \
-qemu-system-x86 \
-qemu-utils \
-steam-devices \
-steam-installer \
-virt-manager \
-virt-viewer \
-wine \
-wine32:i386 \
-xclip
+DESKTOP_PACKAGES=(
+    audacity
+    blender
+    bridge-utils
+    claude-desktop
+    code
+    cpu-checker
+    darktable
+    evolution
+    evolution-ews
+    flatpak
+    fonts-cascadia-code
+    fonts-firacode
+    gimp
+    gnome-browser-connector
+    gnome-shell-extension-prefs
+    gnome-software-plugin-flatpak
+    gnome-tweaks
+    google-chrome-stable
+    handbrake
+    kdiff3
+    kitty
+    libavcodec-extra
+    libfontconfig1
+    libvirt-clients
+    libvirt-daemon-system
+    mesa-utils
+    mplayer
+    obs-studio
+    pipx
+    qemu-system-x86
+    qemu-utils
+    steam-devices
+    steam-installer
+    virt-manager
+    virt-viewer
+    wine
+    wine32:i386
+    xclip
+)
+# One unavailable package fails the whole transaction, so retry one at a time.
+if ! sudo apt-get install -y "${DESKTOP_PACKAGES[@]}"; then
+    echo "WARNING: bulk install failed, installing desktop packages one at a time" >&2
+    FAILED_PACKAGES=()
+    for pkg in "${DESKTOP_PACKAGES[@]}"; do
+        sudo apt-get install -y "$pkg" || FAILED_PACKAGES+=("$pkg")
+    done
+    if [[ ${#FAILED_PACKAGES[@]} -gt 0 ]]; then
+        echo "WARNING: failed to install: ${FAILED_PACKAGES[*]}" >&2
+    fi
+    unset FAILED_PACKAGES pkg
+fi
+unset DESKTOP_PACKAGES
 
 # Install Firefox from the Mozilla repo, then remove Debian's Firefox ESR
 if apt-cache show firefox >/dev/null 2>&1; then

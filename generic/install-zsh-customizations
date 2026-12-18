@@ -9,16 +9,8 @@ if [[ -d $HOME/.oh-my-zsh ]]
 then
     echo "Oh My Zsh is already installed."
 else
-    echo ""
-    echo ""
-    echo "************************************************************"
-    echo "************************************************************"
-    echo "*** Press <CTRL> - D after oh-my-zsh install to continue.***"
-    echo "************************************************************"
-    echo "************************************************************"
-    echo ""
-    echo ""
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    # RUNZSH=no returns control to the bootstrap. KEEP_ZSHRC=yes keeps a restored .zshrc.
+    RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
 # plugins
 # Autosuggestions

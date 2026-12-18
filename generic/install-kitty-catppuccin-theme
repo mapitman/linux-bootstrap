@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-kitty-catppuccin-theme)
+
+KITTY_THEMES_DIR="$HOME/.config/kitty/themes"
+
+if [[ -f "$KITTY_THEMES_DIR/catppuccin-mocha.conf" ]]; then
+    echo "Catppuccin theme for kitty is already installed, skipping."
+else
+    mkdir -p "$KITTY_THEMES_DIR"
+    curl -fsSL "https://raw.githubusercontent.com/catppuccin/kitty/main/themes/mocha.conf" \
+        -o "$KITTY_THEMES_DIR/catppuccin-mocha.conf" \
+        || { echo "ERROR: Failed to download Catppuccin mocha theme for kitty"; return 1; }
+    echo "Catppuccin mocha theme for kitty installed."
+fi
