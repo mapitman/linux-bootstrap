@@ -17,20 +17,22 @@ then
     yasm \
     libfdk-aac-dev
 
-    MAKEMKV_VERSION="1.18.3"
+    MAKEMKV_VERSION="2.1.0"
+    # Use a release: development snapshots remove APIs that makemkv needs
+    FFMPEG_VERSION="8.0.4"
     mkdir -p /tmp/makemkv-build
     cd /tmp/makemkv-build
 
-    curl -O "https://www.makemkv.com/download/makemkv-bin-$MAKEMKV_VERSION.tar.gz"
-    curl -O "https://www.makemkv.com/download/makemkv-oss-$MAKEMKV_VERSION.tar.gz"
-    curl -O https://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2
+    curl -fLO "https://www.makemkv.com/download/makemkv-bin-$MAKEMKV_VERSION.tar.gz"
+    curl -fLO "https://www.makemkv.com/download/makemkv-oss-$MAKEMKV_VERSION.tar.gz"
+    curl -fLO "https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.xz"
 
     tar xzvf "makemkv-bin-$MAKEMKV_VERSION.tar.gz"
     tar xzvf "makemkv-oss-$MAKEMKV_VERSION.tar.gz"
-    tar xjvf ffmpeg-snapshot.tar.bz2
+    tar xJvf "ffmpeg-$FFMPEG_VERSION.tar.xz"
     cd -
 
-    cd /tmp/makemkv-build/ffmpeg
+    cd "/tmp/makemkv-build/ffmpeg-$FFMPEG_VERSION"
     ./configure --prefix=/tmp/ffmpeg --enable-static --disable-shared --enable-pic --enable-libfdk-aac
     make install
     cd -

@@ -19,6 +19,7 @@ The root `bootstrap` reads `ID` from `/etc/os-release` and sources `<distro>/boo
 - Make every installer idempotent. Check for an existing install and skip it.
 - Preserve distro-specific package manager flags and the update/upgrade flow.
 - Reuse `generic/` helpers instead of duplicating logic.
+- Do not add the Griffo apt repo. It is paywalled.
 - Preserve interactive prompts unless you add an explicit non-interactive variant.
 - On Debian-based distros, use `apt-get` in scripts, not `apt`.
 - Share identical Debian-family scripts with symlinks. Today the only one is `ubuntu/install-makemkv`, which links to `debian/install-makemkv`.
@@ -41,7 +42,7 @@ The root `bootstrap` reads `ID` from `/etc/os-release` and sources `<distro>/boo
 Helpers in `generic/`:
 
 - Setup: `create-ssh-key`, `create-directories`, `add-user-to-groups`, `github-auth-login`, `github-auth-logout`, `install-zsh-customizations`.
-- Themes: `install-eza-themes`, `install-tmux-catppuccin-theme`, `install-ghostty-catppuccin-theme`.
+- Themes: `install-eza-themes`, `install-tmux-catppuccin-theme`, `install-kitty-catppuccin-theme`.
 - Tools: `homebrew`, `install-jetbrains-tools`, `install-claude-code`, `install-rtk`, `install-herdr`, `install-bitwarden-cli`, `install-mise-tools`.
 
 ## Debian bootstrap flow
@@ -53,14 +54,14 @@ Helpers in `generic/`:
 3. Prompt "Install development tools?": `debian/install-dev-packages`, then `install-claude-code`, `install-rtk`, `install-herdr`, `install-mise-tools`.
 4. `generic/install-bitwarden-cli`
 5. `generic/install-eza-themes`
-6. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then the Ghostty theme.
+6. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then the kitty theme.
 7. `install-zsh-customizations`, `create-directories`, `install-jetbrains-tools`, `github-auth-login`, `add-user-to-groups`.
 
 Where each kind of item goes:
 
 - CLI tools and extra apt repos (Charm, Tailscale): `debian/install-packages`. It also downloads `.deb` and binary releases from GitHub (mdview, agg).
 - Compilers, SDKs, mise, rustup, cargo-deb: `debian/install-dev-packages`.
-- GUI apps, GUI repos (VS Code, Chrome, Claude Desktop, Griffo), flatpaks, GNOME extensions, Steam, libvirt: `debian/install-desktop-packages`.
+- GUI apps, GUI repos (VS Code, Chrome, Claude Desktop), kitty, flatpaks, GNOME extensions, Steam, libvirt: `debian/install-desktop-packages`.
 - Tools with no apt package that install the same way on every distro: a new `generic/install-*` script.
 
 ## Validate changes

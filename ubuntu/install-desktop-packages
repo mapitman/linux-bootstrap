@@ -86,5 +86,5 @@ curl -O https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.d
 sudo apt install  ./chrome-remote-desktop_current_amd64.deb
 rm chrome-remote-desktop_current_amd64.deb
 
-# Install GhosTTY
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
+# Install kitty terminal
+sudo apt-get install -y kitty

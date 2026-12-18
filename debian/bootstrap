@@ -13,6 +13,13 @@ then
     return 1
 fi
 
+# A fresh Debian install with a root password does not give the user sudo
+if ! sudo -v; then
+    echo "$USER cannot use sudo. Run this, log out, log in, then run the bootstrap again:"
+    echo "  su - -c 'apt-get install -y sudo && usermod -aG sudo $USER'"
+    return 1
+fi
+
 # Create an ssh key
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
@@ -58,8 +65,8 @@ then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-3d-printing-packages)
     fi
 
-    # Install Ghostty catppuccin theme
-    source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-ghostty-catppuccin-theme)
+    # Install kitty catppuccin theme
+    source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-kitty-catppuccin-theme)
 fi
 
 # Zsh customizations
