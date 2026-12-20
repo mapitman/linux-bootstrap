@@ -60,7 +60,7 @@ Helpers in `generic/`:
 Where each kind of item goes:
 
 - CLI tools and extra apt repos (Charm, Tailscale): `debian/install-packages`. It also downloads `.deb` and binary releases from GitHub (mdview, agg).
-- Compilers, SDKs, mise, rustup, cargo-deb: `debian/install-dev-packages`.
+- Compilers, SDKs, mise, rustup: `debian/install-dev-packages`.
 - GUI apps, GUI repos (VS Code, Chrome, Claude Desktop), kitty, flatpaks, GNOME extensions, Steam, libvirt: `debian/install-desktop-packages`.
 - Tools with no apt package that install the same way on every distro: a new `generic/install-*` script.
 
