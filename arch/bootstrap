@@ -5,6 +5,9 @@
 # Usage:
 # source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/arch/bootstrap)
 
+# Announce the step that is about to run
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+
 # Check if we're running on Arch Linux
 source /etc/os-release
 if [[ "$ID" != "arch" ]]
@@ -14,11 +17,14 @@ then
 fi
 
 # Create an ssh key
+step "Creating an SSH key"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
 # Essential
+step "Installing essential packages"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/arch/install-essential-packages)
 
 # JetBrains Toolbox
+step "Installing JetBrains Toolbox"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
 

@@ -4,6 +4,9 @@
 # Usage:
 # source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/fedora/bootstrap)
 
+# Announce the step that is about to run
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+
 # Check if we're running on Fedora
 source /etc/os-release
 if [[ "$ID" != "fedora" ]]
@@ -13,25 +16,33 @@ then
 fi
 
 # Set hostname
+step "Setting the hostname"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/fedora/set-hostname)
 
 # Create an ssh key
+step "Creating an SSH key"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
 # Install packages
+step "Installing base packages"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/fedora/install-packages)
 
 # Zsh customizations
+step "Setting up Zsh customizations"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-zsh-customizations)
 
 # Create directories
+step "Creating directories"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-directories)
 
 # Install JetBrains Toolbox
+step "Installing JetBrains Toolbox"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
 
 # Authenticate to GitHub
+step "Setting up GitHub CLI authentication"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/github-auth-login)
 
 # Add user to groups
+step "Adding your user to groups"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/add-user-to-groups)

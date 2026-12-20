@@ -5,6 +5,9 @@
 # Usage:
 # source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/bootstrap)
 
+# Announce the step that is about to run
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+
 # Check if we're running on Debian
 source /etc/os-release
 if [[ "$ID" != "debian" ]]
@@ -21,9 +24,11 @@ if ! sudo -v; then
 fi
 
 # Create an ssh key
+step "Creating an SSH key"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
 # Install packages
+step "Installing base packages"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-packages)
 
 # Dev packages
@@ -33,17 +38,24 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing development packages"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-dev-packages)
+    step "Installing Claude Code"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-claude-code)
+    step "Installing rtk"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-rtk)
+    step "Installing Herdr"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-herdr)
+    step "Installing mise tools"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-mise-tools)
 fi
 
 # Install Bitwarden CLI
+step "Installing the Bitwarden CLI"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-bitwarden-cli)
 
 # Install eza themes
+step "Installing eza themes"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-eza-themes)
 
 # Desktop packages
@@ -53,6 +65,7 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing desktop apps"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-desktop-packages)
 
     printf "Install makemkv? "
@@ -61,6 +74,7 @@ then
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+        step "Installing MakeMKV"
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-makemkv)
     fi
 
@@ -70,26 +84,33 @@ then
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+        step "Installing 3D printing tools"
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-3d-printing-packages)
     fi
 
     # Install kitty catppuccin theme
+    step "Installing the kitty Catppuccin theme"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-kitty-catppuccin-theme)
 fi
 
 # Zsh customizations
+step "Setting up Zsh customizations"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-zsh-customizations)
 
 # Create directories
+step "Creating directories"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-directories)
 
 # Install JetBrains Toolbox
+step "Installing JetBrains Toolbox"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
 
 # Authenticate to GitHub
+step "Setting up GitHub CLI authentication"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/github-auth-login)
 
 # Add user to groups
+step "Adding your user to groups"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/add-user-to-groups)
 
 echo "Bootstrap complete! You may need to log out and back in for group membership changes to take effect."
