@@ -69,6 +69,7 @@ PACKAGES=(
     gdb
     ninja-build
     rustup
+    shellcheck
 )
 
 MISSING=()
