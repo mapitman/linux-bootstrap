@@ -5,5 +5,13 @@ echo "Auth/Login for GitHub CLI."
 if gh auth status --hostname github.com >/dev/null 2>&1; then
     echo "Already authenticated with GitHub CLI, skipping."
 else
-    gh auth login --web --scopes "admin:public_key"
+    printf "Log in to GitHub? [y/N] "
+    while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+    read -r -n 1 REPLY </dev/tty
+    [[ -n $REPLY ]] && echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        gh auth login --web --scopes "admin:public_key"
+    else
+        echo "Skipping GitHub login."
+    fi
 fi

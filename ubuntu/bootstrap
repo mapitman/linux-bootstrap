@@ -21,7 +21,9 @@ source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/m
 
 # Dev packages
 printf "Install development tools? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     # Create directories
@@ -31,7 +33,9 @@ then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-dev-packages)
 
     printf "Install JetBrains tools? "
-    read -r REPLY </dev/tty
+    while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+    read -r -n 1 REPLY </dev/tty
+    [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
@@ -43,7 +47,9 @@ fi
 
 # Desktop packages
 printf "Install desktop apps? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-desktop-packages)
@@ -54,7 +60,9 @@ fi
 
 # Install media CLI tools
 printf "Install media CLI tools? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-media-cli-tools)
@@ -62,13 +70,17 @@ fi
 
 # Bluray and DVD libs
 printf "Install Bluray and DVD apps? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-optical-disc-packages)
 
     printf "Install makemkv? "
-    read -r REPLY </dev/tty
+    while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+    read -r -n 1 REPLY </dev/tty
+    [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-makemkv)
