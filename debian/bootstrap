@@ -28,7 +28,9 @@ source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/m
 
 # Dev packages
 printf "Install development tools? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-dev-packages)
@@ -46,20 +48,26 @@ source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/m
 
 # Desktop packages
 printf "Install desktop apps? "
-read -r REPLY </dev/tty
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-desktop-packages)
 
     printf "Install makemkv? "
-    read -r REPLY </dev/tty
+    while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+    read -r -n 1 REPLY </dev/tty
+    [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-makemkv)
     fi
 
     printf "Install 3D printing tools (PrusaSlicer, FreeCAD, OpenSCAD)? "
-    read -r REPLY </dev/tty
+    while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+    read -r -n 1 REPLY </dev/tty
+    [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-3d-printing-packages)
