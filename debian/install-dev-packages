@@ -73,10 +73,3 @@ fi
 if [ -f "$HOME/.zshrc" ] && ! grep -q "mise activate zsh" "$HOME/.zshrc"; then
     printf '\n# Activate mise version manager\neval "$(mise activate zsh)"\n' >> "$HOME/.zshrc"
 fi
-
-# Install cargo-deb (needs a default rustup toolchain)
-if ! command -v cargo-deb >/dev/null 2>&1; then
-    rustup default stable && cargo install cargo-deb || echo "WARNING: cargo-deb install failed" >&2
-else
-    echo "cargo-deb is already installed, skipping."
-fi
