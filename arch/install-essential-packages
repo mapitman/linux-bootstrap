@@ -37,6 +37,7 @@ python-pipx \
 ranger \
 rclone \
 renameutils \
+shellcheck \
 steam \
 starship \
 udisks2 \
