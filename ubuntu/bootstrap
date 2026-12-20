@@ -5,6 +5,9 @@
 # Usage:
 # source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/bootstrap)
 
+# Announce the step that is about to run
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+
 # Check if we're running on Ubuntu
 source /etc/os-release
 if [[ "$ID" != "ubuntu" ]]
@@ -14,9 +17,11 @@ then
 fi
 
 # Create an ssh key
+step "Creating an SSH key"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
 # Essential
+step "Installing essential packages"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-essential-packages)
 
 # Dev packages
@@ -27,9 +32,11 @@ read -r -n 1 REPLY </dev/tty
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
     # Create directories
+    step "Creating directories"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-directories)
 
     # Install dev packages
+    step "Installing development packages"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-dev-packages)
 
     printf "Install JetBrains tools? "
@@ -38,10 +45,12 @@ then
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+        step "Installing JetBrains Toolbox"
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
     fi
 
     # Authenticate to GitHub
+    step "Setting up GitHub CLI authentication"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/github-auth-login)
 fi
 
@@ -52,9 +61,11 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing desktop apps"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-desktop-packages)
 
     # Install kitty catppuccin theme
+    step "Installing the kitty Catppuccin theme"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-kitty-catppuccin-theme)
 fi
 
@@ -65,6 +76,7 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing media CLI tools"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-media-cli-tools)
 fi
 
@@ -75,6 +87,7 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing Blu-ray and DVD packages"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-optical-disc-packages)
 
     printf "Install makemkv? "
@@ -83,12 +96,15 @@ then
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+        step "Installing MakeMKV"
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/ubuntu/install-makemkv)
     fi
 fi
 
 # Add user to groups
+step "Adding your user to groups"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/add-user-to-groups)
 
 # Zsh customizations
+step "Setting up Zsh customizations"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-zsh-customizations)

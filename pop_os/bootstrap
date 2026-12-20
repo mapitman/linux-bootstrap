@@ -5,6 +5,9 @@
 # Usage:
 # source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/pop_os/bootstrap)
 
+# Announce the step that is about to run
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+
 # Check if we're running on Pop!_OS
 source /etc/os-release
 if [[ "$ID" != "pop" ]]
@@ -14,21 +17,27 @@ then
 fi
 
 # Create an ssh key
+step "Creating an SSH key"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-ssh-key)
 
 # Install packages
+step "Installing base packages"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/pop_os/install-packages)
 
 # Homebrew
+step "Installing Homebrew"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/homebrew)
 
 # Zsh customizations
+step "Setting up Zsh customizations"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-zsh-customizations)
 
 # Create directories
+step "Creating directories"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-directories)
 
 # Install JetBrains Toolbox
+step "Installing JetBrains Toolbox"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
 
 # Bluray and DVD libs
@@ -38,6 +47,7 @@ read -r -n 1 REPLY </dev/tty
 [[ -n $REPLY ]] && echo
 if [[ $REPLY =~ ^[Yy]$ ]]
 then
+    step "Installing Blu-ray and DVD packages"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/pop_os/install-optical-disc-packages)
 
     printf "Install makemkv? "
@@ -46,12 +56,15 @@ then
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]
     then
+        step "Installing MakeMKV"
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/pop_os/install-makemkv)
     fi
 fi
 
 # Authenticate to GitHub
+step "Setting up GitHub CLI authentication"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/github-auth-login)
 
 # Add user to groups
+step "Adding your user to groups"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/add-user-to-groups)
