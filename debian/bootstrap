@@ -88,6 +88,10 @@ then
         source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-3d-printing-packages)
     fi
 
+    # Install JetBrains Toolbox
+    step "Installing JetBrains Toolbox"
+    source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
+
     # Install kitty catppuccin theme
     step "Installing the kitty Catppuccin theme"
     source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-kitty-catppuccin-theme)
@@ -100,10 +104,6 @@ source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/m
 # Create directories
 step "Creating directories"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/create-directories)
-
-# Install JetBrains Toolbox
-step "Installing JetBrains Toolbox"
-source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-jetbrains-tools)
 
 # Authenticate to GitHub
 step "Setting up GitHub CLI authentication"
