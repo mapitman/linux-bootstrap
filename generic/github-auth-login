@@ -10,7 +10,13 @@ else
     read -r -n 1 REPLY </dev/tty
     [[ -n $REPLY ]] && echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
-        gh auth login --web --scopes "admin:public_key"
+        if [[ -z ${DISPLAY:-} && -z ${WAYLAND_DISPLAY:-} ]]; then
+            # No graphical session: do not let gh start a text browser such as w3m
+            echo "No desktop detected. Open the URL that gh prints on another device and enter the code."
+            GH_BROWSER=true gh auth login --web --scopes "admin:public_key"
+        else
+            gh auth login --web --scopes "admin:public_key"
+        fi
     else
         echo "Skipping GitHub login."
     fi
