@@ -30,7 +30,7 @@ The root `bootstrap` reads `ID` from `/etc/os-release` and sources `<distro>/boo
 | Path | Contents |
 |---|---|
 | `bootstrap` | Routes by distro. |
-| `debian/` | `bootstrap`, `install-packages`, `install-dev-packages`, `install-desktop-packages`, `install-makemkv`, `install-3d-printing-packages`. |
+| `debian/` | `bootstrap`, `install-packages`, `install-dev-packages`, `install-desktop-packages`, `install-makemkv`, `install-zfs`, `install-3d-printing-packages`. |
 | `ubuntu/` | `bootstrap`, `install-essential-packages`, `install-dev-packages`, `install-desktop-packages`, `install-media-cli-tools`, `install-optical-disc-packages`, and the `install-makemkv` symlink. |
 | `pop_os/` | `bootstrap`, `install-packages`, `install-makemkv`, `install-optical-disc-packages`. |
 | `fedora/` | `bootstrap`, `install-packages`, `set-hostname`. |
@@ -54,8 +54,9 @@ Helpers in `generic/`:
 3. Prompt "Install development tools?": `debian/install-dev-packages`, then `install-claude-code`, `install-rtk`, `install-herdr`, `install-mise-tools`.
 4. `generic/install-bitwarden-cli`
 5. `generic/install-eza-themes`
-6. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then `install-jetbrains-tools` and the kitty theme.
-7. `install-zsh-customizations`, `create-directories`, `github-auth-login`, `add-user-to-groups`.
+6. Prompt "Install ZFS?": `debian/install-zfs`.
+7. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then `install-jetbrains-tools` and the kitty theme.
+8. `install-zsh-customizations`, `create-directories`, `github-auth-login`, `add-user-to-groups`.
 
 Where each kind of item goes:
 

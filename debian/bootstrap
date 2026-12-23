@@ -58,6 +58,17 @@ source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/m
 step "Installing eza themes"
 source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/generic/install-eza-themes)
 
+# ZFS
+printf "Install ZFS? "
+while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
+read -r -n 1 REPLY </dev/tty
+[[ -n $REPLY ]] && echo
+if [[ $REPLY =~ ^[Yy]$ ]]
+then
+    step "Installing ZFS"
+    source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-zfs)
+fi
+
 # Desktop packages
 printf "Install desktop apps? "
 while read -r -s -n 1 -t 0.1 </dev/tty; do :; done  # drop stray keys, such as Enter
