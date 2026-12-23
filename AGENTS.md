@@ -54,8 +54,8 @@ Helpers in `generic/`:
 3. Prompt "Install development tools?": `debian/install-dev-packages`, then `install-claude-code`, `install-rtk`, `install-herdr`, `install-mise-tools`.
 4. `generic/install-bitwarden-cli`
 5. `generic/install-eza-themes`
-6. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then the kitty theme.
-7. `install-zsh-customizations`, `create-directories`, `install-jetbrains-tools`, `github-auth-login`, `add-user-to-groups`.
+6. Prompt "Install desktop apps?": `debian/install-desktop-packages`, optional prompts for makemkv and 3D printing tools, then `install-jetbrains-tools` and the kitty theme.
+7. `install-zsh-customizations`, `create-directories`, `github-auth-login`, `add-user-to-groups`.
 
 Where each kind of item goes:
 
