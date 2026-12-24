@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# source <(curl -fsSL https://raw.githubusercontent.com/mapitman/linux-bootstrap/main/debian/install-zfs)
+
+# ZFS lives in the contrib component, which debian/install-packages enables.
+# The kernel module builds with DKMS, so the matching kernel headers must be present.
+if command -v zpool >/dev/null 2>&1; then
+    echo "ZFS is already installed, skipping."
+else
+    sudo apt-get install -y linux-headers-amd64 || echo "WARNING: kernel headers install failed"
+    # zfs-dkms asks for a license confirmation unless the frontend is noninteractive
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y zfs-dkms zfsutils-linux || echo "WARNING: ZFS install failed"
+fi
